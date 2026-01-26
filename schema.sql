@@ -115,28 +115,37 @@ INSERT INTO customer
 
 
 INSERT INTO equipment
-(equipment_id, category_id, branch_id, brand, model, purchase_year, base_daily_price, security_deposit, status)
-VALUES
-(1, 1, 1, 'Canon', 'EOS 90D', 2022, 3500, 20000, 'AVAILABLE'),
-(2, 1, 1, 'Sony', 'A6400', 2021, 4000, 25000, 'AVAILABLE'),
-(3, 2, 1, 'Manfrotto', 'MK190X', 2020, 800, 5000, 'AVAILABLE'),
-(4, 2, 1, 'Godox', 'SL60W Kit', 2021, 1200, 8000, 'AVAILABLE'),
-(5, 1, 2, 'GoPro', 'Hero 11', 2023, 3000, 15000, 'AVAILABLE'),
-(6, 1, 2, 'DJI', 'Osmo Action 4', 2023, 2800, 15000, 'AVAILABLE'),
-(7, 3, 2, 'Rode', 'Wireless GO II', 2022, 1500, 7000, 'AVAILABLE'),
-(8, 3, 2, 'Sennheiser', 'MKE 600', 2021, 1800, 9000, 'AVAILABLE'),
-(9, 4, 2, 'JBL', 'EON 615', 2020, 2500, 12000, 'AVAILABLE'),
-(10,4, 2, 'Yamaha', 'STAGEPAS 400BT', 2021, 3000, 15000, 'AVAILABLE'),
-(11,1, 3, 'DJI', 'Mavic Air 2', 2021, 5000, 40000, 'AVAILABLE'),
-(12,1, 3, 'Panasonic', 'GH5', 2020, 4500, 30000, 'AVAILABLE'),
-(13,2, 3, 'DJI', 'RS 3', 2022, 2000, 12000, 'AVAILABLE'),
-(14,2, 3, 'Aputure', 'Amaran 100d', 2022, 1500, 9000, 'AVAILABLE'),
-(15,3, 3, 'Shure', 'SM58', 2019, 1000, 4000, 'AVAILABLE'),
-(16,3, 3, 'Audio-Technica', 'AT2020', 2020, 2200, 10000, 'AVAILABLE'),
-(17,4, 1, 'Sony', 'SRS-XP700', 2022, 1800, 9000, 'AVAILABLE'),
-(18,4, 1, 'JBL', 'PRX815', 2020, 3200, 18000, 'AVAILABLE'),
-(19,5, 1, 'Honda', 'EU22i', 2021, 6000, 50000, 'AVAILABLE'),
-(20,5, 2, 'UGREEN', 'Extension 10m', 2023, 500, 1000, 'AVAILABLE');
+(equipment_id, category_id, branch_id, brand, model, purchase_year, base_daily_price, security_deposit, status) VALUES
+-- Cameras (Category 1)
+('CAM_001', 1, 1, 'Canon', 'EOS 90D', 2022, 3500, 20000, 'AVAILABLE'),
+('CAM_002', 1, 1, 'Sony', 'A6400', 2021, 4000, 25000, 'AVAILABLE'),
+('CAM_003', 1, 2, 'Panasonic', 'GH5', 2020, 4500, 30000, 'AVAILABLE'),
+('CAM_004', 1, 3, 'DJI', 'Pocket 3', 2023, 3800, 18000, 'AVAILABLE'),
+
+-- Lenses (Category 2)
+('LEN_001', 2, 1, 'Sigma', '35mm f/1.4', 2020, 2500, 15000, 'AVAILABLE'),
+('LEN_002', 2, 1, 'Canon', '24-70mm', 2021, 2800, 18000, 'AVAILABLE'),
+('LEN_003', 2, 3, 'Sony', '50mm f/1.8', 2022, 2200, 14000, 'AVAILABLE'),
+('LEN_004', 2, 3, 'Nikon', '70-200mm', 2019, 3000, 20000, 'AVAILABLE'),
+
+-- Drones (Category 3)
+('DRN_001', 3, 2, 'DJI', 'Mavic Air 2', 2021, 5000, 40000, 'AVAILABLE'),
+('DRN_002', 3, 2, 'DJI', 'Mini 3 Pro', 2022, 4500, 35000, 'AVAILABLE'),
+('DRN_003', 3, 3, 'Autel', 'Evo Lite+', 2023, 5200, 42000, 'AVAILABLE'),
+
+-- Lighting (Category 4)
+('LGT_001', 4, 2, 'Godox', 'SL60W Kit', 2021, 1200, 8000, 'AVAILABLE'),
+('LGT_002', 4, 3, 'Aputure', 'Amaran 100d', 2022, 1500, 9000, 'AVAILABLE'),
+('LGT_003', 4, 1, 'Neewer', 'LED Panel', 2020, 1000, 6000, 'AVAILABLE'),
+('LGT_004', 4, 1, 'Godox', 'Ring Light', 2021, 900, 5000, 'AVAILABLE'),
+
+-- Audio (Category 5)
+('AUD_001', 5, 3, 'Shure', 'SM58', 2019, 1000, 4000, 'AVAILABLE'),
+('AUD_002', 5, 3, 'Rode', 'Wireless GO II', 2022, 1500, 7000, 'AVAILABLE'),
+('AUD_003', 5, 1, 'Sennheiser', 'MKE 600', 2021, 1800, 9000, 'AVAILABLE'),
+('AUD_004', 5, 2, 'Sony', 'ECM-B1M', 2022, 1700, 8500, 'AVAILABLE'),
+('AUD_005', 5, 2, 'Zoom', 'H6 Recorder', 2020, 2000, 10000, 'AVAILABLE');
+
 
 
 INSERT INTO system_user (user_id, username, password_hash, role, branch_id) VALUES
@@ -144,8 +153,7 @@ INSERT INTO system_user (user_id, username, password_hash, role, branch_id) VALU
 (2, 'pan_mgr', '1234', 'BRANCH_MANAGER', 1),
 (3, 'gal_staff', '1234', 'STAFF', 2);
 
-INSERT INTO rental
-(rental_id, equipment_id, customer_id, branch_id, start_date, end_date,
+INSERT INTO rental (rental_id, equipment_id, customer_id, branch_id, start_date, end_date,
  rental_amount, security_deposit, membership_discount, long_rental_discount,
  final_payable, payment_status, rental_status, created_at) VALUES
 (1, 1, 1, 1, '2026-01-20', '2026-01-22',7000, 20000, 0, 0, 27000, 'PAID', 'ACTIVE', NOW());
