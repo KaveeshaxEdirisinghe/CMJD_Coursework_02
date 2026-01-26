@@ -2,6 +2,7 @@ com/gearrentpro/service/RentalService.class
 com/gearrentpro/dao/EquipmentDao.class
 com/gearrentpro/entity/Enums.class
 com/gearrentpro/entity/Category.class
+com/gearrentpro/ui/MaintenanceView.class
 com/gearrentpro/entity/Equipment.class
 com/gearrentpro/entity/Enums$EquipmentStatus.class
 com/gearrentpro/entity/Enums$ReservationStatus.class
