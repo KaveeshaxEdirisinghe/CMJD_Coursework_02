@@ -99,16 +99,40 @@ INSERT INTO category(name,description,base_price_factor,weekend_multiplier,late_
 INSERT INTO membership_level VALUES
 ('REGULAR',0.00),('SILVER',3.00),('GOLD',5.00);
 
-INSERT INTO customer(name,nic_passport,contact,membership) VALUES
-('Kasun Perera','990011223V','0771111111','REGULAR'),
-('Nimal Silva','991122334V','0772222222','SILVER'),
-('Sahan Jay','200012345678','0773333333','GOLD');
+INSERT INTO customer (customer_id, name, phone, email) VALUES
+(1, 'Kamal Perera', '0771234567', 'kamal@gmail.com'),
+(2, 'Nimal Silva', '0771234568', 'nimal@gmail.com'),
+(3, 'Sunil Fernando', '0771234569', 'sunil@gmail.com'),
+(4, 'Amal Jayasinghe', '0771234570', 'amal@gmail.com'),
+(5, 'Saman Kumara', '0771234571', 'saman@gmail.com'),
+(6, 'Chathura Perera', '0771234572', 'chathura@gmail.com'),
+(7, 'Isuru Bandara', '0771234573', 'isuru@gmail.com'),
+(8, 'Kasun Wijesinghe', '0771234574', 'kasun@gmail.com'),
+(9, 'Dinesh Rathnayake', '0771234575', 'dinesh@gmail.com'),
+(10,'Tharindu Gunasekara','0771234576','tharindu@gmail.com');
 
-INSERT INTO equipment VALUES
-('CAM-001',1,1,'Canon','R6',2022,18000,120000,'AVAILABLE'),
-('CAM-002',1,2,'Sony','A7IV',2023,20000,150000,'AVAILABLE'),
-('LEN-001',2,1,'Sigma','24-70',2021,12000,80000,'AVAILABLE'),
-('LEN-002',2,2,'Canon','70-200',2020,15000,90000,'AVAILABLE');
+
+INSERT INTO equipment (equipment_id, name, category_id, branch_id, daily_rate, status) VALUES
+(1, 'DSLR Camera', 1, 1, 3500, 'AVAILABLE'),
+(2, 'Mirrorless Camera', 1, 1, 4000, 'AVAILABLE'),
+(3, 'Tripod Stand', 2, 1, 800, 'AVAILABLE'),
+(4, 'Lighting Kit', 2, 1, 1200, 'AVAILABLE'),
+(5, 'GoPro Camera', 1, 2, 3000, 'AVAILABLE'),
+(6, 'Action Camera', 1, 2, 2800, 'AVAILABLE'),
+(7, 'Wireless Microphone', 3, 2, 1500, 'AVAILABLE'),
+(8, 'Boom Microphone', 3, 2, 1800, 'AVAILABLE'),
+(9, 'Speaker System', 4, 2, 2500, 'AVAILABLE'),
+(10,'PA System', 4, 2, 3000, 'AVAILABLE'),
+(11,'Drone Camera', 1, 3, 5000, 'AVAILABLE'),
+(12,'4K Video Camera', 1, 3, 4500, 'AVAILABLE'),
+(13,'Camera Stabilizer', 2, 3, 2000, 'AVAILABLE'),
+(14,'LED Panel Light', 2, 3, 1500, 'AVAILABLE'),
+(15,'Handheld Microphone', 3, 3, 1000, 'AVAILABLE'),
+(16,'Studio Microphone', 3, 3, 2200, 'AVAILABLE'),
+(17,'Portable Speaker', 4, 1, 1800, 'AVAILABLE'),
+(18,'Subwoofer Speaker', 4, 1, 3200, 'AVAILABLE'),
+(19,'Power Generator', 5, 1, 6000, 'AVAILABLE'),
+(20,'Extension Cable', 5, 2, 500, 'AVAILABLE');
 
 INSERT INTO system_user(username,password_hash,role,branch_id) VALUES
 ('admin','1234','ADMIN',NULL),

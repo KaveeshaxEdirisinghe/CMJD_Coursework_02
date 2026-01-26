@@ -95,3 +95,4 @@ This will create:
 ### DB Connection (`DB.java`)
 ```java
 jdbc:mysql://localhost:8889/gear_rent_pro?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Colombo
+```
