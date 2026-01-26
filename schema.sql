@@ -1,7 +1,5 @@
-
-
-# 🗄️ schema.sql
-CREATE DATABASE IF NOT EXISTS gear_rent_pro;
+DROP DATABASE IF EXISTS gear_rent_pro;
+CREATE DATABASE gear_rent_pro;
 USE gear_rent_pro;
 
 -- ---------- MASTER TABLES ----------
@@ -23,20 +21,6 @@ CREATE TABLE category (
   is_active BOOLEAN NOT NULL DEFAULT TRUE
 );
 
-CREATE TABLE equipment (
-  equipment_id VARCHAR(30) PRIMARY KEY,
-  category_id INT NOT NULL,
-  branch_id INT NOT NULL,
-  brand VARCHAR(50),
-  model VARCHAR(50),
-  purchase_year INT,
-  base_daily_price DECIMAL(12,2),
-  security_deposit DECIMAL(12,2),
-  status ENUM('AVAILABLE','RESERVED','RENTED','MAINTENANCE') DEFAULT 'AVAILABLE',
-  FOREIGN KEY (category_id) REFERENCES category(category_id),
-  FOREIGN KEY (branch_id) REFERENCES branch(branch_id)
-);
-
 CREATE TABLE membership_level (
   level ENUM('REGULAR','SILVER','GOLD') PRIMARY KEY,
   discount_percent DECIMAL(5,2)
@@ -53,6 +37,20 @@ CREATE TABLE customer (
   FOREIGN KEY (membership) REFERENCES membership_level(level)
 );
 
+CREATE TABLE equipment (
+  equipment_id VARCHAR(30) PRIMARY KEY,
+  category_id INT NOT NULL,
+  branch_id INT NOT NULL,
+  brand VARCHAR(50),
+  model VARCHAR(50),
+  purchase_year INT,
+  base_daily_price DECIMAL(12,2),
+  security_deposit DECIMAL(12,2),
+  status ENUM('AVAILABLE','RESERVED','RENTED','MAINTENANCE') DEFAULT 'AVAILABLE',
+  FOREIGN KEY (category_id) REFERENCES category(category_id),
+  FOREIGN KEY (branch_id) REFERENCES branch(branch_id)
+);
+
 CREATE TABLE system_user (
   user_id INT PRIMARY KEY AUTO_INCREMENT,
   username VARCHAR(50) UNIQUE,
@@ -62,25 +60,68 @@ CREATE TABLE system_user (
   FOREIGN KEY (branch_id) REFERENCES branch(branch_id)
 );
 
--- ---------- TRANSACTIONS ----------
+-- ---------- APP CONFIG (IMPORTANT) ----------
+CREATE TABLE app_config (
+  config_key VARCHAR(50) PRIMARY KEY,
+  config_value VARCHAR(255) NOT NULL
+);
+
+-- ---------- RESERVATION (IMPORTANT) ----------
+CREATE TABLE reservation (
+  reservation_id INT PRIMARY KEY AUTO_INCREMENT,
+  equipment_id VARCHAR(30) NOT NULL,
+  customer_id INT NOT NULL,
+  branch_id INT NOT NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  status ENUM('ACTIVE','CANCELLED','EXPIRED') DEFAULT 'ACTIVE',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (equipment_id) REFERENCES equipment(equipment_id),
+  FOREIGN KEY (customer_id) REFERENCES customer(customer_id),
+  FOREIGN KEY (branch_id) REFERENCES branch(branch_id)
+);
+
+-- ---------- RENTAL ----------
 CREATE TABLE rental (
   rental_id INT PRIMARY KEY AUTO_INCREMENT,
-  equipment_id VARCHAR(30),
-  customer_id INT,
-  branch_id INT,
-  start_date DATE,
-  end_date DATE,
+  reservation_id INT NULL,
+
+  equipment_id VARCHAR(30) NOT NULL,
+  customer_id INT NOT NULL,
+  branch_id INT NOT NULL,
+
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+
   rental_amount DECIMAL(12,2),
   security_deposit DECIMAL(12,2),
   membership_discount DECIMAL(12,2),
   long_rental_discount DECIMAL(12,2),
   final_payable DECIMAL(12,2),
+
   payment_status ENUM('PAID','PARTIALLY_PAID','UNPAID'),
   rental_status ENUM('ACTIVE','RETURNED','OVERDUE','CANCELLED'),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+  FOREIGN KEY (reservation_id) REFERENCES reservation(reservation_id),
   FOREIGN KEY (equipment_id) REFERENCES equipment(equipment_id),
   FOREIGN KEY (customer_id) REFERENCES customer(customer_id),
   FOREIGN KEY (branch_id) REFERENCES branch(branch_id)
+);
+
+CREATE TABLE rental_return (
+  return_id INT PRIMARY KEY AUTO_INCREMENT,
+  rental_id INT NOT NULL,
+  actual_return_date DATE NOT NULL,
+  damage_description VARCHAR(255),
+  damage_charge DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  late_days INT NOT NULL DEFAULT 0,
+  late_fee DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  total_charges DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  additional_pay DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  refund_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (rental_id) REFERENCES rental(rental_id)
 );
 
 -- ---------- SAMPLE DATA ----------
@@ -99,62 +140,100 @@ INSERT INTO category(name,description,base_price_factor,weekend_multiplier,late_
 INSERT INTO membership_level VALUES
 ('REGULAR',0.00),('SILVER',3.00),('GOLD',5.00);
 
-INSERT INTO customer 
-(customer_id, name, nic_passport, contact, email, address, membership) VALUES
-(1, 'Kamal Perera', '901234567V', '0771234567', 'kamal@gmail.com', 'Colombo', 1),
-(2, 'Nimal Silva', '911234568V', '0771234568', 'nimal@gmail.com', 'Gampaha', 1),
-(3, 'Sunil Fernando', '921234569V', '0771234569', 'sunil@gmail.com', 'Kalutara', 2),
-(4, 'Amal Jayasinghe', '931234570V', '0771234570', 'amal@gmail.com', 'Kandy', 2),
-(5, 'Saman Kumara', '941234571V', '0771234571', 'saman@gmail.com', 'Galle', 1),
-(6, 'Chathura Perera', '951234572V', '0771234572', 'chathura@gmail.com', 'Matara', 1),
-(7, 'Isuru Bandara', '961234573V', '0771234573', 'isuru@gmail.com', 'Kurunegala', 2),
-(8, 'Kasun Wijesinghe', '971234574V', '0771234574', 'kasun@gmail.com', 'Negombo', 1),
-(9, 'Dinesh Rathnayake', '981234575V', '0771234575', 'dinesh@gmail.com', 'Anuradhapura', 2),
-(10,'Tharindu Gunasekara','991234576V','0771234576','tharindu@gmail.com','Hambantota',1);
+-- ✅ customers 10+ (membership MUST be REGULAR/SILVER/GOLD)
+INSERT INTO customer (name, nic_passport, contact, email, address, membership) VALUES
+('Kamal Perera','901234567V','0771234567','kamal@gmail.com','Colombo','REGULAR'),
+('Nimal Silva','911234568V','0771234568','nimal@gmail.com','Gampaha','REGULAR'),
+('Sunil Fernando','921234569V','0771234569','sunil@gmail.com','Kalutara','SILVER'),
+('Amal Jayasinghe','931234570V','0771234570','amal@gmail.com','Kandy','SILVER'),
+('Saman Kumara','941234571V','0771234571','saman@gmail.com','Galle','REGULAR'),
+('Chathura Perera','951234572V','0771234572','chathura@gmail.com','Matara','REGULAR'),
+('Isuru Bandara','961234573V','0771234573','isuru@gmail.com','Kurunegala','SILVER'),
+('Kasun Wijesinghe','971234574V','0771234574','kasun@gmail.com','Negombo','REGULAR'),
+('Dinesh Rathnayake','981234575V','0771234575','dinesh@gmail.com','Anuradhapura','SILVER'),
+('Tharindu Gunasekara','991234576V','0771234576','tharindu@gmail.com','Hambantota','REGULAR');
 
-
-
+-- ✅ equipment 20 (equipment_id MUST be VARCHAR like CAM_001)
 INSERT INTO equipment
 (equipment_id, category_id, branch_id, brand, model, purchase_year, base_daily_price, security_deposit, status) VALUES
--- Cameras (Category 1)
+-- Cameras (1)
 ('CAM_001', 1, 1, 'Canon', 'EOS 90D', 2022, 3500, 20000, 'AVAILABLE'),
 ('CAM_002', 1, 1, 'Sony', 'A6400', 2021, 4000, 25000, 'AVAILABLE'),
 ('CAM_003', 1, 2, 'Panasonic', 'GH5', 2020, 4500, 30000, 'AVAILABLE'),
 ('CAM_004', 1, 3, 'DJI', 'Pocket 3', 2023, 3800, 18000, 'AVAILABLE'),
+('CAM_005', 1, 2, 'GoPro', 'Hero 11', 2023, 3000, 15000, 'AVAILABLE'),
 
--- Lenses (Category 2)
+-- Lenses (2)
 ('LEN_001', 2, 1, 'Sigma', '35mm f/1.4', 2020, 2500, 15000, 'AVAILABLE'),
 ('LEN_002', 2, 1, 'Canon', '24-70mm', 2021, 2800, 18000, 'AVAILABLE'),
 ('LEN_003', 2, 3, 'Sony', '50mm f/1.8', 2022, 2200, 14000, 'AVAILABLE'),
 ('LEN_004', 2, 3, 'Nikon', '70-200mm', 2019, 3000, 20000, 'AVAILABLE'),
 
--- Drones (Category 3)
+-- Drones (3)
 ('DRN_001', 3, 2, 'DJI', 'Mavic Air 2', 2021, 5000, 40000, 'AVAILABLE'),
 ('DRN_002', 3, 2, 'DJI', 'Mini 3 Pro', 2022, 4500, 35000, 'AVAILABLE'),
 ('DRN_003', 3, 3, 'Autel', 'Evo Lite+', 2023, 5200, 42000, 'AVAILABLE'),
+('DRN_004', 3, 1, 'DJI', 'Air 3', 2023, 5500, 45000, 'AVAILABLE'),
 
--- Lighting (Category 4)
+-- Lighting (4)
 ('LGT_001', 4, 2, 'Godox', 'SL60W Kit', 2021, 1200, 8000, 'AVAILABLE'),
 ('LGT_002', 4, 3, 'Aputure', 'Amaran 100d', 2022, 1500, 9000, 'AVAILABLE'),
 ('LGT_003', 4, 1, 'Neewer', 'LED Panel', 2020, 1000, 6000, 'AVAILABLE'),
 ('LGT_004', 4, 1, 'Godox', 'Ring Light', 2021, 900, 5000, 'AVAILABLE'),
 
--- Audio (Category 5)
+-- Audio (5)
 ('AUD_001', 5, 3, 'Shure', 'SM58', 2019, 1000, 4000, 'AVAILABLE'),
 ('AUD_002', 5, 3, 'Rode', 'Wireless GO II', 2022, 1500, 7000, 'AVAILABLE'),
-('AUD_003', 5, 1, 'Sennheiser', 'MKE 600', 2021, 1800, 9000, 'AVAILABLE'),
-('AUD_004', 5, 2, 'Sony', 'ECM-B1M', 2022, 1700, 8500, 'AVAILABLE'),
-('AUD_005', 5, 2, 'Zoom', 'H6 Recorder', 2020, 2000, 10000, 'AVAILABLE');
+('AUD_003', 5, 1, 'Sennheiser', 'MKE 600', 2021, 1800, 9000, 'AVAILABLE');
 
+-- ✅ users
+INSERT INTO system_user (username, password_hash, role, branch_id) VALUES
+('admin', '1234', 'ADMIN', 1),
+('pan_mgr', '1234', 'BRANCH_MANAGER', 1),
+('gal_staff', '1234', 'STAFF', 2),
+('col_staff', '1234', 'STAFF', 3);
 
+-- ✅ configs (ADD DEPOSIT_LIMIT!)
+INSERT INTO app_config (config_key, config_value) VALUES
+('LONG_RENTAL_DAYS', '7'),
+('LONG_RENTAL_DISCOUNT_PERCENT', '5'),
+('TAX_PERCENT', '0'),
+('DEPOSIT_LIMIT', '50000')
+ON DUPLICATE KEY UPDATE config_value = VALUES(config_value);
 
-INSERT INTO system_user (user_id, username, password_hash, role, branch_id) VALUES
-(1, 'admin', '1234', 'ADMIN', 1),
-(2, 'pan_mgr', '1234', 'BRANCH_MANAGER', 1),
-(3, 'gal_staff', '1234', 'STAFF', 2);
+INSERT INTO rental (
+  reservation_id,
+  equipment_id,
+  customer_id,
+  branch_id,
+  start_date,
+  end_date,
+  rental_amount,
+  security_deposit,
+  membership_discount,
+  long_rental_discount,
+  final_payable,
+  payment_status,
+  rental_status
+) VALUES (
+  NULL,
+  'CAM_001',
+  1,
+  1,
+  '2026-01-10',
+  '2026-01-12',
+  7000,
+  20000,
+  0,
+  0,
+  27000,
+  'PAID',
+  'RETURNED'
+);
 
-INSERT INTO rental (rental_id, equipment_id, customer_id, branch_id, start_date, end_date,
- rental_amount, security_deposit, membership_discount, long_rental_discount,
- final_payable, payment_status, rental_status, created_at) VALUES
-(1, 1, 1, 1, '2026-01-20', '2026-01-22',7000, 20000, 0, 0, 27000, 'PAID', 'ACTIVE', NOW());
+INSERT INTO reservation (equipment_id, customer_id, branch_id, start_date, end_date, status)
+VALUES
+('CAM_002', 2, 1, '2026-02-01', '2026-02-03', 'ACTIVE'),
+('LEN_001', 3, 1, '2026-02-05', '2026-02-06', 'ACTIVE');
+
 

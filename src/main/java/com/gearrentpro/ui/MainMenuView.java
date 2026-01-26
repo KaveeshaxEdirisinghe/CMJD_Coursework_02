@@ -26,6 +26,8 @@ public class MainMenuView extends VBox {
 
         rentalBtn.setOnAction(e -> stage.getScene().setRoot(new RentalView(stage, session)));
         returnBtn.setOnAction(e -> stage.getScene().setRoot(new ReturnView(stage, session)));
+        reportsBtn.setOnAction(e -> stage.getScene().setRoot(new ReportsView(stage, session)));
+
 
         getChildren().addAll(h, rentalBtn, returnBtn, adminBranchesBtn, reportsBtn,
                 new Label("Note: Add more screens (Equipment/Category/Customer/Reservation/Reports) similarly."));

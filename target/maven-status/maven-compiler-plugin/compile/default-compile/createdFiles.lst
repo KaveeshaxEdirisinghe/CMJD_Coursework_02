@@ -17,6 +17,7 @@ com/gearrentpro/ui/RentalView.class
 com/gearrentpro/dao/UserDao.class
 com/gearrentpro/service/ReturnService.class
 com/gearrentpro/db/Tx$TxWork.class
+com/gearrentpro/ui/ReportsView.class
 com/gearrentpro/entity/UserSession.class
 com/gearrentpro/controller/AuthController.class
 com/gearrentpro/controller/RentalController.class
