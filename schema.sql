@@ -99,17 +99,19 @@ INSERT INTO category(name,description,base_price_factor,weekend_multiplier,late_
 INSERT INTO membership_level VALUES
 ('REGULAR',0.00),('SILVER',3.00),('GOLD',5.00);
 
-INSERT INTO customer (customer_id, name, nic, phone, email) VALUES
-(1, 'Kamal Perera', '901234567V', '0771234567', 'kamal@gmail.com'),
-(2, 'Nimal Silva', '911234568V', '0771234568', 'nimal@gmail.com'),
-(3, 'Sunil Fernando', '921234569V', '0771234569', 'sunil@gmail.com'),
-(4, 'Amal Jayasinghe', '931234570V', '0771234570', 'amal@gmail.com'),
-(5, 'Saman Kumara', '941234571V', '0771234571', 'saman@gmail.com'),
-(6, 'Chathura Perera', '951234572V', '0771234572', 'chathura@gmail.com'),
-(7, 'Isuru Bandara', '961234573V', '0771234573', 'isuru@gmail.com'),
-(8, 'Kasun Wijesinghe', '971234574V', '0771234574', 'kasun@gmail.com'),
-(9, 'Dinesh Rathnayake', '981234575V', '0771234575', 'dinesh@gmail.com'),
-(10,'Tharindu Gunasekara','991234576V','0771234576','tharindu@gmail.com');
+INSERT INTO customer 
+(customer_id, name, nic_passport, contact, email, address, membership) VALUES
+(1, 'Kamal Perera', '901234567V', '0771234567', 'kamal@gmail.com', 'Colombo', 1),
+(2, 'Nimal Silva', '911234568V', '0771234568', 'nimal@gmail.com', 'Gampaha', 1),
+(3, 'Sunil Fernando', '921234569V', '0771234569', 'sunil@gmail.com', 'Kalutara', 2),
+(4, 'Amal Jayasinghe', '931234570V', '0771234570', 'amal@gmail.com', 'Kandy', 2),
+(5, 'Saman Kumara', '941234571V', '0771234571', 'saman@gmail.com', 'Galle', 1),
+(6, 'Chathura Perera', '951234572V', '0771234572', 'chathura@gmail.com', 'Matara', 1),
+(7, 'Isuru Bandara', '961234573V', '0771234573', 'isuru@gmail.com', 'Kurunegala', 2),
+(8, 'Kasun Wijesinghe', '971234574V', '0771234574', 'kasun@gmail.com', 'Negombo', 1),
+(9, 'Dinesh Rathnayake', '981234575V', '0771234575', 'dinesh@gmail.com', 'Anuradhapura', 2),
+(10,'Tharindu Gunasekara','991234576V','0771234576','tharindu@gmail.com','Hambantota',1);
+
 
 
 INSERT INTO equipment (equipment_id, name, category_id, branch_id, daily_rate, status) VALUES
