@@ -114,29 +114,39 @@ INSERT INTO customer
 
 
 
-INSERT INTO equipment (equipment_id, name, category_id, branch_id, daily_rate, status) VALUES
-(1, 'DSLR Camera', 1, 1, 3500, 'AVAILABLE'),
-(2, 'Mirrorless Camera', 1, 1, 4000, 'AVAILABLE'),
-(3, 'Tripod Stand', 2, 1, 800, 'AVAILABLE'),
-(4, 'Lighting Kit', 2, 1, 1200, 'AVAILABLE'),
-(5, 'GoPro Camera', 1, 2, 3000, 'AVAILABLE'),
-(6, 'Action Camera', 1, 2, 2800, 'AVAILABLE'),
-(7, 'Wireless Microphone', 3, 2, 1500, 'AVAILABLE'),
-(8, 'Boom Microphone', 3, 2, 1800, 'AVAILABLE'),
-(9, 'Speaker System', 4, 2, 2500, 'AVAILABLE'),
-(10,'PA System', 4, 2, 3000, 'AVAILABLE'),
-(11,'Drone Camera', 1, 3, 5000, 'AVAILABLE'),
-(12,'4K Video Camera', 1, 3, 4500, 'AVAILABLE'),
-(13,'Camera Stabilizer', 2, 3, 2000, 'AVAILABLE'),
-(14,'LED Panel Light', 2, 3, 1500, 'AVAILABLE'),
-(15,'Handheld Microphone', 3, 3, 1000, 'AVAILABLE'),
-(16,'Studio Microphone', 3, 3, 2200, 'AVAILABLE'),
-(17,'Portable Speaker', 4, 1, 1800, 'AVAILABLE'),
-(18,'Subwoofer Speaker', 4, 1, 3200, 'AVAILABLE'),
-(19,'Power Generator', 5, 1, 6000, 'AVAILABLE'),
-(20,'Extension Cable', 5, 2, 500, 'AVAILABLE');
+INSERT INTO equipment
+(equipment_id, category_id, branch_id, brand, model, purchase_year, base_daily_price, security_deposit, status)
+VALUES
+(1, 1, 1, 'Canon', 'EOS 90D', 2022, 3500, 20000, 'AVAILABLE'),
+(2, 1, 1, 'Sony', 'A6400', 2021, 4000, 25000, 'AVAILABLE'),
+(3, 2, 1, 'Manfrotto', 'MK190X', 2020, 800, 5000, 'AVAILABLE'),
+(4, 2, 1, 'Godox', 'SL60W Kit', 2021, 1200, 8000, 'AVAILABLE'),
+(5, 1, 2, 'GoPro', 'Hero 11', 2023, 3000, 15000, 'AVAILABLE'),
+(6, 1, 2, 'DJI', 'Osmo Action 4', 2023, 2800, 15000, 'AVAILABLE'),
+(7, 3, 2, 'Rode', 'Wireless GO II', 2022, 1500, 7000, 'AVAILABLE'),
+(8, 3, 2, 'Sennheiser', 'MKE 600', 2021, 1800, 9000, 'AVAILABLE'),
+(9, 4, 2, 'JBL', 'EON 615', 2020, 2500, 12000, 'AVAILABLE'),
+(10,4, 2, 'Yamaha', 'STAGEPAS 400BT', 2021, 3000, 15000, 'AVAILABLE'),
+(11,1, 3, 'DJI', 'Mavic Air 2', 2021, 5000, 40000, 'AVAILABLE'),
+(12,1, 3, 'Panasonic', 'GH5', 2020, 4500, 30000, 'AVAILABLE'),
+(13,2, 3, 'DJI', 'RS 3', 2022, 2000, 12000, 'AVAILABLE'),
+(14,2, 3, 'Aputure', 'Amaran 100d', 2022, 1500, 9000, 'AVAILABLE'),
+(15,3, 3, 'Shure', 'SM58', 2019, 1000, 4000, 'AVAILABLE'),
+(16,3, 3, 'Audio-Technica', 'AT2020', 2020, 2200, 10000, 'AVAILABLE'),
+(17,4, 1, 'Sony', 'SRS-XP700', 2022, 1800, 9000, 'AVAILABLE'),
+(18,4, 1, 'JBL', 'PRX815', 2020, 3200, 18000, 'AVAILABLE'),
+(19,5, 1, 'Honda', 'EU22i', 2021, 6000, 50000, 'AVAILABLE'),
+(20,5, 2, 'UGREEN', 'Extension 10m', 2023, 500, 1000, 'AVAILABLE');
 
-INSERT INTO system_user(username,password_hash,role,branch_id) VALUES
-('admin','1234','ADMIN',NULL),
-('pan_mgr','1234','BRANCH_MANAGER',1),
-('gal_staff','1234','STAFF',2);
+
+INSERT INTO system_user (user_id, username, password_hash, role, branch_id) VALUES
+(1, 'admin', '1234', 'ADMIN', 1),
+(2, 'pan_mgr', '1234', 'BRANCH_MANAGER', 1),
+(3, 'gal_staff', '1234', 'STAFF', 2);
+
+INSERT INTO rental
+(rental_id, equipment_id, customer_id, branch_id, start_date, end_date,
+ rental_amount, security_deposit, membership_discount, long_rental_discount,
+ final_payable, payment_status, rental_status, created_at) VALUES
+(1, 1, 1, 1, '2026-01-20', '2026-01-22',7000, 20000, 0, 0, 27000, 'PAID', 'ACTIVE', NOW());
+
