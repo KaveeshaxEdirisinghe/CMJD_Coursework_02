@@ -1,6 +1,5 @@
 # GearRent Pro
 
-
 **GearRent Pro** is a JavaFX-based equipment rental management system developed for  
 **CMJD 112 – Coursework 02**.
 
@@ -9,7 +8,7 @@ pricing rules, and transaction management.
 
 ---
 
-##  Key Features
+## ✅ Key Features
 - User authentication (Admin / Branch Manager / Staff)
 - Multi-branch equipment management
 - Role-based authorization
@@ -22,10 +21,10 @@ pricing rules, and transaction management.
 
 ---
 
-##  User Roles & Permissions
+## 👤 User Roles & Permissions
 
 | Role | Username | Permissions |
-|----|----|----|
+|------|----------|-------------|
 | ADMIN | admin | System management (view-only) |
 | BRANCH_MANAGER | pan_mgr | Issue rentals (PAN branch) |
 | STAFF | gal_staff | Issue rentals (GAL branch) |
@@ -34,7 +33,7 @@ pricing rules, and transaction management.
 
 ---
 
-## Technology Stack
+## 🛠 Technology Stack
 - **Language:** Java 17
 - **UI:** JavaFX
 - **Database:** MySQL (MAMP)
@@ -43,6 +42,22 @@ pricing rules, and transaction management.
 - **Architecture:** MVC + Service + DAO
 
 ---
+
+## ▶️ How to Run the Application
+
+### Prerequisites
+- Java JDK 17 installed
+- Maven installed
+- MySQL running (via MAMP)
+- Database imported using `schema.sql`
+
+### Run Commands
+Open a terminal in the project root directory (where `pom.xml` is located) and run:
+
+```bash
+mvn clean compile
+mvn javafx:run
+```
 
 ##  Database Setup
 
