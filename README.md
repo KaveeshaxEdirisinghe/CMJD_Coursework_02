@@ -1,98 +1,84 @@
-# GearRent Pro
+GearRent Pro
 
-**GearRent Pro** is a JavaFX-based equipment rental management system developed for  
-**CMJD 112 – Coursework 02**.
+GearRent Pro is an equipment rental management system developed using
+JavaFX for CMJD 112 - Coursework 02.
 
-The system supports multi-branch equipment rentals with role-based access control,
-pricing rules, and transaction management.
+The application is designed to handle equipment rentals across multiple
+branches. It includes role-based access control, pricing rules, and
+transaction management.
 
----
+------------------------------------------------------------------------
 
-## ✅ Key Features
-- User authentication (Admin / Branch Manager / Staff)
-- Multi-branch equipment management
-- Role-based authorization
-- Rental quotation calculation
-- Rental creation with validations
-- Branch-level equipment restriction
-- Transaction handling (commit / rollback)
-- MySQL database integration
-- JavaFX user interface
+Key Features
 
----
+-   User authentication (Admin / Branch Manager / Staff)
+-   Multi-branch equipment management
+-   Role-based authorization
+-   Rental quotation calculation
+-   Rental creation with validations
+-   Branch-level equipment restriction
+-   Transaction handling (commit / rollback)
+-   MySQL database integration
+-   JavaFX user interface
 
-## 👤 User Roles & Permissions
+------------------------------------------------------------------------
 
-| Role | Username | Permissions |
-|------|----------|-------------|
-| ADMIN | admin | System management (view-only) |
-| BRANCH_MANAGER | pan_mgr | Issue rentals (PAN branch) |
-| STAFF | gal_staff | Issue rentals (GAL branch) |
+User Roles & Permissions
 
-**Password for all demo users:** `1234`
+Role: ADMIN Username: admin Permissions: System management (view-only)
 
----
+Role: BRANCH_MANAGER Username: pan_mgr Permissions: Issue rentals (PAN
+branch)
 
-## 🛠 Technology Stack
-- **Language:** Java 17
-- **UI:** JavaFX
-- **Database:** MySQL (MAMP)
-- **Build Tool:** Maven
-- **IDE:** VS Code
-- **Architecture:** MVC + Service + DAO
+Role: STAFF Username: gal_staff Permissions: Issue rentals (GAL branch)
 
----
+Password for all demo users: 1234
 
-## ▶️ How to Run the Application
+------------------------------------------------------------------------
 
-### Prerequisites
-- Java JDK 17 installed
-- Maven installed
-- MySQL running (via MAMP)
-- Database imported using `schema.sql`
+Technology Stack
 
-### Run Commands
-Open a terminal in the project root directory (where `pom.xml` is located) and run:
+-   Language: Java 17
+-   UI: JavaFX
+-   Database: MySQL (MAMP)
+-   Build Tool: Maven
+-   IDE: VS Code
+-   Architecture: MVC + Service + DAO
 
-```bash
-mvn clean compile
-mvn javafx:run
-```
+------------------------------------------------------------------------
 
-##  Database Setup
+How to Run the Application
 
-###  Start MySQL
-- Open **MAMP**
-- Click **Start Servers**
-- Ensure **MySQL is running (GREEN)**
+Prerequisites: - Java JDK 17 installed - Maven installed - MySQL running
+(via MAMP) - Database imported using schema.sql
 
-###  MySQL Configuration
-- Host: `localhost`
-- Port: `8889`
-- Username: `root`
-- Password: `root`
+Run Commands (from project root where pom.xml is located):
 
-###  Create Database
-Import the SQL file provided in the project root.
+mvn clean compile mvn javafx:run
 
-**File:** `schema.sql`
+------------------------------------------------------------------------
 
-Steps (phpMyAdmin):
-1. Open `http://localhost:8888/phpMyAdmin`
-2. Click **Import**
-3. Select `schema.sql`
-4. Click **Go**
+Database Setup
 
-This will create:
-- Database: `gear_rent_pro`
-- Tables
-- Sample data
+Start MySQL: - Open MAMP - Click Start Servers - Ensure MySQL is running
+(GREEN)
 
----
+MySQL Configuration: - Host: localhost - Port: 8889 - Username: root -
+Password: root
 
-## ⚙️ Application Configuration
+Create Database: Import the SQL file provided in the project root.
 
-### DB Connection (`DB.java`)
-```java
+File: schema.sql
+
+Steps (phpMyAdmin): 1. Open http://localhost:8888/phpMyAdmin 2. Click
+Import 3. Select schema.sql 4. Click Go
+
+This will create: - Database: gear_rent_pro - Tables - Sample data
+
+------------------------------------------------------------------------
+
+Application Configuration
+
+DB Connection (DB.java):
+
 jdbc:mysql://localhost:8889/gear_rent_pro?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Colombo
-```
